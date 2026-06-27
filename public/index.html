@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BFHL Hierarchy Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape--one"></div>
+    <div class="bg-shape bg-shape--two"></div>
+
+    <main class="container">
+      <header class="hero">
+        <p class="eyebrow">Chitkara Full Stack Challenge</p>
+        <h1>Hierarchy Analyzer</h1>
+        <p class="subtitle">
+          Enter parent-child edges like <code>A-&gt;B</code> and submit to
+          analyze trees, cycles, and invalid entries.
+        </p>
+      </header>
+
+      <section class="panel input-panel">
+        <label for="nodeInput">Node edges (one per line or comma-separated)</label>
+        <textarea
+          id="nodeInput"
+          rows="8"
+          placeholder="A-&gt;B&#10;A-&gt;C&#10;B-&gt;D&#10;X-&gt;Y&#10;Y-&gt;Z&#10;Z-&gt;X"
+        ></textarea>
+        <div class="actions">
+          <button id="loadExample" type="button" class="btn btn-secondary">
+            Load example
+          </button>
+          <button id="submitBtn" type="button" class="btn btn-primary">
+            Analyze
+          </button>
+        </div>
+        <p id="errorBox" class="error-box hidden" role="alert"></p>
+      </section>
+
+      <section id="results" class="results hidden">
+        <div class="summary-grid" id="summaryGrid"></div>
+
+        <div class="results-columns">
+          <div class="panel">
+            <h2>Hierarchies</h2>
+            <div id="hierarchiesList" class="hierarchies-list"></div>
+          </div>
+
+          <div class="panel">
+            <h2>Issues</h2>
+            <div id="issuesPanel" class="issues-panel"></div>
+          </div>
+        </div>
+
+        <details class="panel raw-panel">
+          <summary>Raw JSON response</summary>
+          <pre id="rawJson"></pre>
+        </details>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
